@@ -50,6 +50,7 @@ brew "yaml-language-server"      # Neovim の YAML LSP
 
 # --- GUI（cask）---
 cask "iterm2"
+cask "cmux"                      # AIエージェント並行作業向けターミナル（Ghosttyベース）
 cask "zed"
 cask "visual-studio-code"        # GUIエディタ（zed と併用。関数の $GUI_EDITOR 既定）
 cask "docker-desktop"            # 旧トークン docker からリネーム

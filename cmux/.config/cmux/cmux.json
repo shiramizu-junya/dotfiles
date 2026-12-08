@@ -14,7 +14,16 @@
     // 利用状況を送らない（会社の Mac でも使うため）。CLI 側は .zshrc の CMUX_CLI_SENTRY_DISABLED
     "sendAnonymousTelemetry": false,
     // 何か動いているときだけ、終了の確認を出す
-    "confirmQuit": "dirty-only"
+    "confirmQuit": "dirty-only",
+    // cmux で開けないファイルを Cmd+クリックしたときに使うエディタ（.zshrc の GUI_EDITOR と同じ Zed）
+    "preferredEditor": "zed"
+  },
+
+  "terminal": {
+    // 改行入りなど危ない貼り付けは、実行する前に確認を出す（既定は確認なしで貼る。iTerm2 の警告と同じにする）
+    "confirmUnsafePaste": true,
+    // 選んでコピーしたとき「Copied to clipboard」を短く出す（Ghostty 側の copy-on-select で、選ぶだけでコピーされるため）
+    "showCopyConfirmation": true
   },
 
   "automation": {
@@ -31,7 +40,9 @@
 
   "sidebar": {
     // サイドバーに、モデル・コンテキストの使用量・費用の目安を出す
-    "showAgentUsage": true
+    "showAgentUsage": true,
+    // 長いパスは先頭を …/ で省き、末尾（リポジトリ名側）を残す
+    "pathLastSegmentOnly": true
   },
   "sleepyMode": {
     "mascot": "cmux",

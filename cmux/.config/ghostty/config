@@ -16,6 +16,12 @@ shell-integration-features = ssh-env,ssh-terminfo
 # 選んだ文字をシステムのクリップボードにもコピーする（iTerm2 と同じ動き）
 copy-on-select = clipboard
 
+# 入力中はマウスカーソルを隠す（文字に重ならないように）
+mouse-hide-while-typing = true
+
+# さかのぼれる量を約 100MB にする（既定は約 10MB）。Claude Code の長い出力を後から見返せるように
+scrollback-limit = 100000000
+
 # 色: Dracula をもとに、iTerm2（ダークモード）と同じ色に合わせる
 # 下の background / foreground / palette は、テーマの色を上書きする
 theme = Dracula

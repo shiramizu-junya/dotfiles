@@ -45,3 +45,6 @@ prompts-library-db*
 *.bak
 __pycache__/
 node_modules/
+
+# cmux が cmux.json を書き込むときに作る目印（中身は空）
+*.cmux-write.lock

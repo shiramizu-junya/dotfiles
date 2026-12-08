@@ -9,8 +9,12 @@
   // 確認: `cmux config doctor`
 
   "app": {
+    // cmux の表示を日本語にする
+    "language": "ja",
     // サイドバー・タブなどの枠も暗くする（ターミナルの Dracula に合わせる。Mac がライトモードでも暗いまま）
     "appearance": "dark",
+    // Dock・アプリ切り替えのアイコンを暗い版にする
+    "appIcon": "dark",
     // 利用状況を送らない（会社の Mac でも使うため）。CLI 側は .zshrc の CMUX_CLI_SENTRY_DISABLED
     "sendAnonymousTelemetry": false,
     // 何か動いているときだけ、終了の確認を出す
@@ -24,6 +28,11 @@
     "confirmUnsafePaste": true,
     // 選んでコピーしたとき「Copied to clipboard」を短く出す（Ghostty 側の copy-on-select で、選ぶだけでコピーされるため）
     "showCopyConfirmation": true
+  },
+
+  "browser": {
+    // cmux の中のブラウザも暗い配色にする（Mac がライトモードでも暗いまま）
+    "theme": "dark"
   },
 
   "automation": {

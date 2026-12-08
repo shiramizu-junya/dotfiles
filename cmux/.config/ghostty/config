@@ -5,3 +5,30 @@
 # iTerm2 と同じフォント
 font-family = JetBrainsMono Nerd Font Mono
 font-size = 15
+
+# Option キーを Alt（Meta）として送る（iTerm2 の「Option Key Sends: Esc+」と同じ）
+# zsh の Alt+B/F（単語移動）や fzf の Alt+C が使える。既定は入力ソースで変わるので明示する
+macos-option-as-alt = true
+
+# ssh 先で表示が崩れないように TERM の情報を送る（だめなら xterm-256color に落とす）
+shell-integration-features = ssh-env,ssh-terminfo
+
+# 選んだ文字をシステムのクリップボードにもコピーする（iTerm2 と同じ動き）
+copy-on-select = clipboard
+
+# 色: Dracula をもとに、iTerm2（ダークモード）と同じ色に合わせる
+# 下の background / foreground / palette は、テーマの色を上書きする
+theme = Dracula
+background = #1e1f29
+foreground = #e6e6e6
+cursor-color = #bbbbbb
+palette = 0=#000000
+palette = 7=#bbbbbb
+palette = 8=#555555
+# 明るい色（9〜14）も、iTerm2 と同じく通常の色にそろえる
+palette = 9=#ff5555
+palette = 10=#50fa7b
+palette = 11=#f1fa8c
+palette = 12=#bd93f9
+palette = 13=#ff79c6
+palette = 14=#8be9fd

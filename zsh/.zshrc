@@ -141,6 +141,7 @@ export LC_ALL=ja_JP.UTF-8
 # --- ツール設定 ---
 export BAT_THEME="Monokai Extended"
 export RIPGREP_CONFIG_PATH=~/.ripgreprc
+export CMUX_CLI_SENTRY_DISABLED=1   # cmux の CLI の利用状況を送らない（アプリ側は cmux.json）
 
 # GUIエディタ（ghcr/fghqv 等が使う）。既定は Zed。VS Code に切り替えるなら
 # ~/.zshrc.local で `export GUI_EDITOR=code` とするだけでよい

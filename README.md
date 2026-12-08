@@ -59,6 +59,7 @@ make brew-work
 | ripgrep | `.ripgreprc` |
 | asdf | `.tool-versions` `.asdfrc` |
 | zed | `.config/zed/settings.json` `keymap.json`（vim との対応は [KEYMAP.md](KEYMAP.md)） |
+| cmux | `.config/cmux/cmux.json`（cmux アプリの動き・通知・安全）`.config/ghostty/config`（cmux のターミナルの見た目・キー。cmux は Ghostty 形式のこのファイルを読む）。cmux の設定画面ではなく、このファイルで変える |
 
 ### stow 対象外（個別管理）
 - **iterm2**: iTerm2 純正のフォルダ同期で管理（`iterm2/README.md`）

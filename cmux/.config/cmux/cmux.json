@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/manaflow-ai/cmux/main/web/data/cmux.schema.json",
+  "schemaVersion": 1,
+
+  // cmux アプリの動きの設定（JSONC: コメント可）。dotfiles で管理し、全 Mac で共有する
+  // ここに書いた値は、cmux の設定画面より優先される。設定画面ではなく、このファイルで変える
+  // ターミナルの見た目・キー（フォント・Option キーなど）は ~/.config/ghostty/config 側
+  // 反映: 保存すると自動で読み込まれる（手動なら Cmd+Shift+, または `cmux reload-config`）
+  // 確認: `cmux config doctor`
+
+  "app": {
+    // サイドバー・タブなどの枠も暗くする（ターミナルの Dracula に合わせる。Mac がライトモードでも暗いまま）
+    "appearance": "dark",
+    // 利用状況を送らない（会社の Mac でも使うため）。CLI 側は .zshrc の CMUX_CLI_SENTRY_DISABLED
+    "sendAnonymousTelemetry": false,
+    // 何か動いているときだけ、終了の確認を出す
+    "confirmQuit": "dirty-only"
+  },
+
+  "automation": {
+    // cmux を操作できるのは、cmux の中で起動したものだけ（既定。allowAll にしない）
+    "socketControlMode": "cmuxOnly",
+    // Claude Code の通知・状態表示・再開を使う（既定。設定画面で切られないよう明示）
+    "claudeCodeIntegration": true
+  },
+
+  "notifications": {
+    // エージェントの裏の作業まで終わってから、1回だけ知らせる（既定。明示）
+    "agentTurnComplete": "whenIdle"
+  },
+
+  "sidebar": {
+    // サイドバーに、モデル・コンテキストの使用量・費用の目安を出す
+    "showAgentUsage": true
+  },
+  "sleepyMode": {
+    "mascot": "cmux",
+    "glow": "black"
+  },
+
+  "shortcuts": {
+    "bindings": {
+      // cmux の窓を全部出す・隠す（iTerm2 のホットキーと同じキー）
+      // ほかのアプリを使っているときにも効かせるには、Mac ごとに1回、設定画面で
+      // 「System-Wide Hotkey」をオンにする（⌘⇧P →「System-Wide Hotkey」）
+      "showHideAllWindows": "ctrl+return"
+    }
+  }
+}

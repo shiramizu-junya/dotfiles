@@ -13,6 +13,11 @@ pane="${TMUX_PANE:-}"
 
 case "$cmd" in
 notify)
+  # cmux の中（tmux なし）なら cmux 自身が通知するので、ここでは何もしない（二重通知を防ぐ）
+  if [ -n "${CMUX_WORKSPACE_ID:-}" ] && [ -z "${TMUX:-}" ]; then
+    cat >/dev/null
+    exit 0
+  fi
   input=$(cat)
   msg=$(printf '%s' "$input" | jq -r '.message // empty' 2>/dev/null)
   [ -z "$msg" ] && msg="応答が完了しました"

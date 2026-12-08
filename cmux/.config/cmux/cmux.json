@@ -44,7 +44,16 @@
 
   "notifications": {
     // エージェントの裏の作業まで終わってから、1回だけ知らせる（既定。明示）
-    "agentTurnComplete": "whenIdle"
+    "agentTurnComplete": "whenIdle",
+    // macOS の通知（デスクトップのバナー）は出さない。サイドバーの未読の印と通知一覧は残す
+    // cmux に「バナーだけ切る」設定は無いので、通知フックで desktop を false にして返す
+    "hooks": [
+      {
+        "id": "no-desktop-banner",
+        "command": "cat >/dev/null; printf '{\"effects\":{\"desktop\":false}}'",
+        "timeoutSeconds": 5
+      }
+    ]
   },
 
   "sidebar": {

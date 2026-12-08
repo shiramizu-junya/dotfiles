@@ -1,6 +1,0 @@
-# Ghostty 形式の設定（cmux のターミナル部分もこれを読む）
-# 反映: cmux で Cmd+Shift+, または `cmux reload-config`
-
-# iTerm2 と同じフォント
-font-family = JetBrainsMono Nerd Font Mono
-font-size = 15

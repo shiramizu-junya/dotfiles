@@ -1,0 +1,7 @@
+# cmux のターミナルの設定（フォント・キー・コピーなど）
+# cmux は Ghostty の描画部品を使うので、Ghostty 形式のこのファイルを読む（置き場所は cmux の決まり）
+# 反映: cmux で Cmd+Shift+, または `cmux reload-config`
+
+# iTerm2 と同じフォント
+font-family = JetBrainsMono Nerd Font Mono
+font-size = 15

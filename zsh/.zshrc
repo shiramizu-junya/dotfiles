@@ -4,14 +4,17 @@
 # zshの補完機能（Tabキーでコマンドやファイル名を自動補完）を使うために
 # 他の初期化処理より先に設定する必要がある
 
-# Homebrew補完パスを追加
-if type brew &>/dev/null; then
-  FPATH=$(brew --prefix)/share/zsh-completions:$FPATH
+# Homebrew の場所。ふつうは .zprofile の `brew shellenv` が設定済みなので、brew を呼ばずに済む
+# （ログインシェルでないターミナルなど、未設定のときだけ brew に聞く）
+if [ -z "$HOMEBREW_PREFIX" ] && type brew &>/dev/null; then
+  export HOMEBREW_PREFIX="$(brew --prefix)"
 fi
 
-# asdf補完（Go版）を fpath に追加。★compinit より前でないと読み込まれない
-if type asdf &>/dev/null; then
-  fpath=("${ASDF_DATA_DIR:-$HOME/.asdf}/completions" $fpath)
+# Homebrew補完パスを追加
+# gh / uv / uvx / asdf の補完（_gh など）は Homebrew が $HOMEBREW_PREFIX/share/zsh/site-functions に
+# 置くので、ここで eval や fpath の追加をしなくても compinit が読み込む
+if [ -n "$HOMEBREW_PREFIX" ]; then
+  FPATH=$HOMEBREW_PREFIX/share/zsh-completions:$FPATH
 fi
 
 # 補完システム初期化（起動高速化: ~/.zcompdump が24時間以内ならキャッシュ利用(-C)、
@@ -77,23 +80,13 @@ if type direnv &>/dev/null; then
   eval "$(direnv hook zsh)"
 fi
 
-# GitHub CLI補完（compinitの後に実行）
-if type gh &>/dev/null; then
-  eval "$(gh completion -s zsh)"
-fi
-
 # asdf の PATH 追加は「3. パス設定」に移動した（順序が結果を左右するため）
-# 補完(fpath)は compinit 前に移動済み（上部参照）
+# 補完は Homebrew の site-functions の _asdf を使う（上部参照）
 
-# uv/uvx補完
-if type uv &>/dev/null; then
-  eval "$(uv generate-shell-completion zsh)"
-  eval "$(uvx --generate-shell-completion zsh)"
-fi
 
 # zsh-autosuggestions読み込み
-if [ -f "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]; then
-  source "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+if [ -f "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]; then
+  source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 fi
 
 # ============================================================
@@ -109,6 +102,10 @@ fi
 #     - Homebrew … 言語そのものではなく、道具（asdf / uv 等）を入れる場所
 #   Homebrew が依存として node や python を入れることはあるが、
 #   この順序により、手で打ったときに選ばれるのは asdf / uv のものになる。
+
+# 同じ場所を PATH に二重に入れない（.zprofile の brew shellenv と下の追加が重なるため）
+# 重複は先頭に近い方が残るので、下で決めた優先順位は変わらない
+typeset -U path PATH
 
 # Homebrew（基本パス。いちばん優先度が低い）
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
@@ -135,8 +132,7 @@ setopt PUSHD_SILENT         # pushd/popdの出力を抑制
 export HISTFILE="$HOME/.zsh_history"
 HISTSIZE=100000
 SAVEHIST=100000
-setopt HIST_IGNORE_DUPS     # 連続する重複を無視
-setopt HIST_IGNORE_ALL_DUPS # 古い重複を削除
+setopt HIST_IGNORE_ALL_DUPS # 古い重複を削除（連続する重複も含む）
 setopt HIST_REDUCE_BLANKS   # 余分な空白を除去
 setopt SHARE_HISTORY        # ターミナル間で履歴共有
 setopt HIST_IGNORE_SPACE    # スペース始まりは記録しない（秘密コマンド用）
@@ -272,7 +268,7 @@ alias help='tldr'                 # 簡易マニュアル表示
 alias fhist='fh'                  # 履歴検索
 alias fdir='fcd'                  # ディレクトリ移動
 alias fbranch='fbr'               # Gitブランチ切り替え
-alias fvim='fv'                   # ファイルをvimで開く
+alias fvim='fv'                   # ファイルを $TERM_EDITOR（既定は nvim）で開く
 alias frepo='fghq'                # ghqリポジトリ移動
 
 # --- Claude Code ---
@@ -310,7 +306,7 @@ tn() {
 }
 
 # ------------------------------------------------------------
-# ghcr: GitHubリポジトリ作成 → ghqでclone → VSCodeで開く
+# ghcr: GitHubリポジトリ作成 → ghqでclone → $GUI_EDITOR（既定は Zed）で開く
 # ------------------------------------------------------------
 # 使い方:
 #   ghcr <repo-name> [--public|--private|--internal] [-o <owner>]
@@ -494,8 +490,8 @@ fghq() {
 }
 
 # ------------------------------------------------------------
-# fghqv: ghq管理下のリポジトリをfzfで選択してVSCodeで開く
-# 使い方: fghqv と入力 → リポジトリ一覧から選択 → cdしてVSCodeで開く
+# fghqv: ghq管理下のリポジトリをfzfで選択して $GUI_EDITOR（既定は Zed）で開く
+# 使い方: fghqv と入力 → リポジトリ一覧から選択 → cdして $GUI_EDITOR で開く
 # ------------------------------------------------------------
 fghqv() {
   local selected
@@ -578,6 +574,6 @@ zstyle ":completion:*:commands" rehash 1
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 
 # zsh-syntax-highlighting（必ずファイルの最後！）
-if [ -f $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
-  source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+if [ -f "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]; then
+  source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 fi

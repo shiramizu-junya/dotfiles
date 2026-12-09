@@ -57,6 +57,16 @@ if type zoxide &>/dev/null; then
   eval "$(zoxide init zsh)"
 fi
 
+# yazi: ターミナルのファイラー。`y` で開き、q で閉じるとそのフォルダへ移動する（Q で閉じれば移動しない）
+# 公式の shell wrapper（https://yazi-rs.github.io/docs/quick-start/）
+function y() {
+  local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+  command yazi "$@" --cwd-file="$tmp"
+  IFS= read -r -d '' cwd < "$tmp"
+  [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+  command rm -f -- "$tmp"
+}
+
 # direnv: ディレクトリごとの環境変数を .envrc で自動ロード（cd した瞬間に反映）
 if type direnv &>/dev/null; then
   eval "$(direnv hook zsh)"

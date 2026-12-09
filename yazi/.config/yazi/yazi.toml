@@ -1,0 +1,9 @@
+# yazi（ターミナルのファイラー）の設定。書いた項目だけ、yazi の既定を上書きする
+# 起動は .zshrc の `y`（閉じるとそのフォルダへ移動する）
+
+[opener]
+# Enter でテキストを開くエディタ。既定の $EDITOR ではなく、fv / git commit と同じ TERM_EDITOR（既定 nvim）を使う
+# EDITOR は Zed の中のターミナルで "zed --wait" になるため、.zshrc で設定していない（空だと vi = Vim が開く）
+edit = [
+  { run = "${TERM_EDITOR:-vi} %s", desc = "$TERM_EDITOR", block = true, for = "unix" },
+]

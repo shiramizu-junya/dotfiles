@@ -24,6 +24,11 @@ brew "tree"
 brew "tldr"                      # 簡易man
 brew "git-delta"                 # git diff の見やすい表示
 brew "lazygit"                   # git の TUI（対話的ステージ/rebase/cherry-pick）
+brew "yazi"                      # ターミナルのファイラー（`y` で開き、q で閉じるとそのフォルダへ移動）
+brew "poppler"                   # yazi で PDF をプレビューする
+brew "sevenzip"                  # yazi で zip などの中身をプレビューする
+brew "resvg"                     # yazi で SVG をプレビューする
+brew "ast-grep"                  # コードの形で検索・置換する grep（コメントや文字列は引っかからない）
 brew "tmux"
 brew "neovim"                    # エディタ（共通設定は ~/.vim/common.vim を Vim と共有）
 brew "tree-sitter-cli"           # nvim-treesitter がパーサーのビルドに使う

@@ -50,6 +50,9 @@ vim 側はプラグイン、Zed 側は組み込み機能に割り当てている
 | 保存 | `<Leader>w` → `:w` | `space w` → `workspace::Save` |
 | 閉じる | `<Leader>q` → `:q` | `space q` → `pane::CloseActiveItem` |
 | コマンドパレット | （なし） | `space p` → `command_palette::Toggle` |
+| ターミナル | （なし） | `space t` → `terminal_panel::ToggleFocus` |
+| 左 dock をたたむ/出す | （なし。vim の `<Leader>b` はバッファ一覧で、別の働き） | `space b` → `workspace::ToggleLeftDock` |
+| 次のエラー/警告へ | （なし。Neovim の `<Leader>x` はエラー一覧） | `space x` → `editor::GoToDiagnostic` |
 | 定義へジャンプ | Neovim: `gd`（fzf-lua）/ Vim: 未設定 | `space d` → `editor::GoToDefinition` |
 | シンボル一覧 | （なし） | `space o` / `space s` |
 | リネーム / 修正 / 整形 | （なし） | `space c r` / `space c a` / `space c f` |
@@ -72,7 +75,7 @@ vim 側はプラグイン、Zed 側は組み込み機能に割り当てている
 
 | 意図 | `.vimrc` | Zed `settings.json` |
 |---|---|---|
-| 相対行番号 | `set number` + 相対表示 | `"vim": { "toggle_relative_line_numbers": true }` |
+| 行番号（相対表示は使わない） | `set number` + `set norelativenumber` | `"vim": { "toggle_relative_line_numbers": false }` + `"relative_line_numbers": "disabled"` |
 | OS クリップボード連携 | `set clipboard=unnamed,autoselect` | `"vim": { "use_system_clipboard": "on_yank" }` |
 | 検索の大文字小文字あいまい | `set ignorecase` + `set smartcase` | `"vim": { "use_smartcase_find": true }` |
 | 不可視文字の表示 | `set list` + `set listchars=...` | `"show_whitespaces": "all"` |

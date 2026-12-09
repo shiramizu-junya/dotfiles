@@ -32,6 +32,7 @@ cp zsh/.zshrc.local.example    ~/.zshrc.local       # 任意（プロキシ等�
 cp git/.gitconfig.local.example ~/.gitconfig.local  # 氏名・メールを記入
 
 make mcp               # Claude Code の MCPサーバを登録（要 ~/.zshenv）
+make claude-plugins    # Claude Code のプラグインを導入（要 make brew）
 make claude-commands   # Claude Code のカスタムコマンドをリンク
 brew autoupdate start --upgrade   # brew の自動更新を有効化（domt4/autoupdate tap）
 
@@ -51,7 +52,7 @@ make brew-work
 |---|---|
 | zsh | `.zshrc` `.zprofile`（`.zshenv` は秘密のため除外） |
 | git | `.gitconfig` `.config/git/ignore`（グローバル無視はXDGの `~/.config/git/ignore` に一本化。氏名/メールは `.local` に分離） |
-| tmux | `.tmux.conf` |
+| tmux | `.tmux.conf` `.config/tmux/claude-tmux.sh`（Claude Code のフックが呼ぶ入力待ち通知。`prefix a` で入力待ちのウィンドウへ移動） |
 | vim | `.vimrc`（Vim 専用）`.vim/common.vim`（Vim / Neovim 共通の基本設定・キーマップ） |
 | nvim | `.config/nvim/init.lua`（Neovim 専用）`lua/plugins/*.lua`（lazy.nvim のプラグイン）`lazy-lock.json` |
 | starship | `.config/starship.toml` |
@@ -59,6 +60,7 @@ make brew-work
 | ripgrep | `.ripgreprc` |
 | asdf | `.tool-versions` `.asdfrc` |
 | zed | `.config/zed/settings.json` `keymap.json`（vim との対応は [KEYMAP.md](KEYMAP.md)） |
+| yazi | `.config/yazi/yazi.toml`（Enter で開くエディタを `$TERM_EDITOR` にする）。起動は `.zshrc` の `y`（q で閉じるとそのフォルダへ移動） |
 | cmux | `.config/cmux/cmux.json`（cmux アプリの動き・通知・安全）`.config/ghostty/config`（cmux のターミナルの見た目・キー。cmux は Ghostty 形式のこのファイルを読む）。cmux の設定画面ではなく、このファイルで変える |
 
 ### stow 対象外（個別管理）
@@ -68,6 +70,7 @@ make brew-work
 
 ### アプリ/ツール
 - `Brewfile`（共通・全Mac）/ `Brewfile.personal`（個人Macのみ）/ `Brewfile.work`（職場Macのみ）
+- 各ツールの用途は Brewfile の行末コメントに書く。最近足したもの: yazi（ターミナルのファイラー。`y` で開く）、ast-grep（コードの形で検索・置換）
 - Mac App Store アプリは `mas` 経由（`Brewfile.personal` にアプリIDを記入）
 
 ## 5. 運用方法（シナリオ別）
@@ -150,6 +153,7 @@ make brew-cleanup   # （任意・破壊的）Brewfileに無いアプリを削�
 | `make link` | backup→stowリンク→gitleaksフック設置 |
 | `make brew` / `make brew-personal` / `make brew-work` | Brewfile / Brewfile.personal / Brewfile.work を導入 |
 | `make runtime` | asdf install |
+| `make runtime-latest` | 言語を最新安定版に上げて `asdf/.tool-versions` を更新 |
 | `make plugins` | vim-plug / lazy.nvim（`lazy-lock.json` の版に揃える）/ TPM プラグイン取得 |
 | `make mcp` / `make claude-plugins` / `make claude-commands` | Claude Code の MCP / プラグイン / カスタムコマンド |
 | `make uninstall` | stowリンクを全削除 |
@@ -219,7 +223,7 @@ make prune       # リンク切れ(幽霊リンク)を掃除
   - `gitleaks`（履歴含む秘密スキャン）
   - `stow -n`（リンク衝突のドライラン）
 - **`.editorconfig`**: エディタ間でインデント・改行を統一（2スペース既定、`Makefile`/`.gitconfig` は tab、`*.md` は行末保持）。
-- **[`KEYMAP.md`](KEYMAP.md)**: vim（`~/.vimrc`）と Zed（`keymap.json`）のキーマップ対応表。
+- **[`KEYMAP.md`](KEYMAP.md)**: vim（`~/.vim/common.vim`）と Zed（`keymap.json`）のキーマップ対応表。
   **Zed は `.vimrc` を読まない**ため2つの設定が併存する。自動同期は行わず、この表を正として手動で揃える
   （理由と、`SendKeystrokes` など Zed 固有の書き方は KEYMAP.md 内に記載）。
 - **`LICENSE`**: MIT。

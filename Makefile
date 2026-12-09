@@ -14,7 +14,7 @@ TRUST_TAPS := supabase/tap domt4/autoupdate
 WORK_TRUST_TAPS := kayac/tap
 
 .DEFAULT_GOAL := help
-.PHONY: help doctor dry-run backup link hooks brew brew-personal brew-work runtime plugins mcp claude-plugins claude-commands bootstrap uninstall restore prune brew-cleanup
+.PHONY: help doctor dry-run backup link hooks brew brew-personal brew-work runtime runtime-latest plugins mcp claude-plugins claude-commands bootstrap uninstall restore prune brew-cleanup
 
 help:
 	@echo "dotfiles Makefile — 主なコマンド"

@@ -16,12 +16,17 @@ fi
 
 # 補完システム初期化（起動高速化: ~/.zcompdump が24時間以内ならキャッシュ利用(-C)、
 # そうでなければフル実行してダンプを更新する）
+# (#q…) の日付判定は extendedglob が無いと効かず、いつも「24時間以内」扱いになる。
+# この関数の中だけオンにする（local_options なので、抜けると元に戻る）
 autoload -Uz compinit
-if [[ -n ~/.zcompdump(#qNmh-24) ]]; then
-  compinit -C
-else
-  compinit
-fi
+() {
+  setopt local_options extendedglob
+  if [[ -n ~/.zcompdump(#qNmh-24) ]]; then
+    compinit -C
+  else
+    compinit
+  fi
+}
 
 # fzf-tab: Tab補完をfzf化（compinitの後・autosuggestionsの前に読むのが鉄則）
 if [ -f ~/.config/zsh/fzf-tab/fzf-tab.plugin.zsh ]; then

@@ -30,6 +30,7 @@ brew "sevenzip"                  # yazi で zip などの中身をプレビュ�
 brew "resvg"                     # yazi で SVG をプレビューする
 brew "ast-grep"                  # コードの形で検索・置換する grep（コメントや文字列は引っかからない）
 brew "tmux"
+brew "vim"                       # `vi` の実体。TERM_EDITOR の予備（nvim が無いとき）。設定は ~/.vim/common.vim を Neovim と共有
 brew "neovim"                    # エディタ（共通設定は ~/.vim/common.vim を Vim と共有）
 brew "tree-sitter-cli"           # nvim-treesitter がパーサーのビルドに使う
 brew "starship"                  # プロンプト

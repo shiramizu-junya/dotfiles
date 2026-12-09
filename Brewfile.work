@@ -6,7 +6,8 @@
 # --- AWS（公式 pkg 版から brew に統一。設定は ~/.aws にあり brew は触らない）---
 brew "awscli"                    # AWS CLI v2（`aws sso login --profile iimon` 等）
 cask "session-manager-plugin"    # SSM セッション接続（aws ssm start-session）
-brew "ecspresso"                 # ECS デプロイツール
+tap "kayac/tap"                  # ecspresso の配布元（Homebrew 本体には無い）。make brew-work が信頼登録する
+brew "kayac/tap/ecspresso"       # ECS デプロイツール。CI（v2.8.0）に合わせ `brew pin ecspresso` で 2.x に固定中（自動更新で 3.x に上げない）
 
 # --- 開発 ---
 brew "pre-commit"                # bukkaku-docker / bukkaku-terraform の pre-commit フック

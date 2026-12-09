@@ -10,6 +10,8 @@ BACKUP     := $(HOME)/.dotfiles-backup/$(shell date +%Y%m%d-%H%M%S)
 STOW       := stow --no-folding -d $(ROOT) -t $(HOME)
 # Homebrew 6+ は非公式tapに信頼登録(brew trust)が必須。bundle前に信頼する。
 TRUST_TAPS := supabase/tap domt4/autoupdate
+# 職場 Mac だけで使う非公式tap（Brewfile.work 用）。共通の TRUST_TAPS には入れない
+WORK_TRUST_TAPS := kayac/tap
 
 .DEFAULT_GOAL := help
 .PHONY: help doctor dry-run backup link hooks brew brew-personal brew-work runtime plugins mcp claude-plugins claude-commands bootstrap uninstall restore prune brew-cleanup
@@ -70,6 +72,8 @@ brew-personal:
 	cd $(ROOT) && brew bundle --file=Brewfile.personal
 
 brew-work:
+	@for t in $(WORK_TRUST_TAPS); do brew tap $$t 2>/dev/null || true; done
+	@brew trust --tap $(WORK_TRUST_TAPS) 2>/dev/null || true
 	cd $(ROOT) && brew bundle --file=Brewfile.work
 
 runtime:

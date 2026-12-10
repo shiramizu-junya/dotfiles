@@ -65,6 +65,7 @@ cask "postman"
 cask "chatgpt"
 cask "claude"
 cask "slack"
+cask "notion"                    # 仕様書・タスク・日報（Claude Code からは MCP で読む）
 cask "figma"
 cask "drawio"
 cask "deepl"

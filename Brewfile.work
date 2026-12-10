@@ -13,7 +13,6 @@ brew "kayac/tap/ecspresso"       # ECS デプロイツール。CI（v2.8.0）に
 brew "pre-commit"                # bukkaku-docker / bukkaku-terraform の pre-commit フック
 cask "android-studio"            # React Native / Expo の Android ビルド
 cask "zulu@17"                   # Android Studio 用 JDK 17
-cask "pycharm"                   # Python IDE（低頻度）
 
 # --- コミュニケーション / ブラウザ ---
 cask "google-chrome"
